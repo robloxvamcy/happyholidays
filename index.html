@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cinematic Christmas Animation</title>
+  <style>
+    body {
+  margin: 0;
+  background: linear-gradient(#0b1d33, #000);
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+#scene {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  perspective: 1200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-origin: center center;
+}
+
+/* Christmas Tree */
+#tree {
+  font-size: 12rem;
+  transition: transform 3s ease-in-out;
+}
+
+/* Characters */
+.character {
+  position: absolute;
+  font-size: 6rem;
+  transition: all 2s ease-in-out;
+}
+
+/* Santa starts off-screen top-left */
+#santa {
+  top: -20%;
+  left: -20%;
+}
+
+/* Helper starts off-screen right */
+#helper {
+  top: 50%;
+  left: 120%;
+  transform: translateY(-50%);
+}
+
+/* Message overlay */
+#message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.5);
+  font-size: 4rem;
+  color: #fff;
+  opacity: 0;
+  text-align: center;
+  text-shadow: 0 0 20px gold, 0 0 40px red;
+}
+
+/* Bounce animation for message */
+@keyframes bounceIn {
+  0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0; }
+  50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+  70% { transform: translate(-50%, -50%) scale(0.9); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Walking/Bouncing animation for characters */
+@keyframes walkCycle {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+.walking {
+  animation: walkCycle 0.5s infinite;
+}
+
+/* Snow effect */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, white 50%, transparent 50%),
+    radial-gradient(2px 2px at 70% 10%, white 50%, transparent 50%),
+    radial-gradient(2px 2px at 40% 80%, white 50%, transparent 50%);
+  animation: snow 10s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes snow {
+  from { transform: translateY(-100px); }
+  to { transform: translateY(100vh); }
+}
+
+  </style>
+</head>
+<body>
+  <div id="scene">
+    <div id="tree">🎄</div>
+    <div id="santa" class="character">🎅</div>
+    <div id="helper" class="character">🧑‍🎄</div>
+  </div>
+
+  <div id="message">🎄 MERRY CHRISTMAS 🎄</div>
+
+  <script>
+    const tree = document.getElementById("tree");
+const santa = document.getElementById("santa");
+const helper = document.getElementById("helper");
+const message = document.getElementById("message");
+const scene = document.getElementById("scene");
+
+async function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function playCinematic() {
+  // 1️⃣ Zoom-in on tree
+  scene.style.transform = "scale(1.5)";
+  await sleep(2000);
+
+  // 2️⃣ Zoom out slowly to show tree + characters
+  scene.style.transform = "scale(1)";
+  await sleep(3000);
+
+  // 3️⃣ Santa flies in top-left
+  santa.style.top = "30%";
+  santa.style.left = "30%";
+  santa.classList.add("walking");
+  await sleep(2000);
+
+  // 4️⃣ Helper slides in from right
+  helper.style.left = "60%";
+  helper.classList.add("walking");
+  await sleep(2000);
+
+  // 5️⃣ Characters stop and wave (remove walking)
+  santa.classList.remove("walking");
+  helper.classList.remove("walking");
+
+  // 6️⃣ Zoom slightly closer for cinematic effect
+  scene.style.transform = "scale(1.2)";
+  await sleep(1000);
+
+  // 7️⃣ Show MERRY CHRISTMAS
+  message.style.animation = "bounceIn 1s forwards";
+}
+
+playCinematic();
+
+  </script>
+</body>
+</html>
